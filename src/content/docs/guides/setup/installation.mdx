@@ -1,0 +1,166 @@
+---
+title: Installation
+description: Learn how to run Lodestone from source and explore the planned production deployment options.
+---
+
+import { Aside, Badge } from '@astrojs/starlight/components';
+
+Ready to get started? This guide explains how to run Lodestone from its source code and outlines the deployment methods planned for the future.
+
+<Aside type="caution" title="Production installation is not available yet">
+Lodestone can currently be run from source for development and testing. However, official production installation methods, standalone releases, and deployment images are not yet available.
+
+The source installation instructions below are functional, but they are not a production deployment guide.
+</Aside>
+
+## Installation Methods
+
+| Method | Availability |
+| --- | --- |
+| Source Installation (Development) | <Badge text="Available" variant="success" /> |
+| Automated Installer | <Badge text="Planned" variant="caution" /> |
+| Docker / Podman Deployment | <Badge text="Planned" variant="caution" /> |
+| Production Manual Installation | <Badge text="Incomplete" variant="danger" /> |
+| Dokploy | <Badge text="Planned" variant="caution" /> |
+| Coolify | <Badge text="Planned" variant="caution" /> |
+
+**Note:** Podman and Docker are already used by Lodestone to run hosted service containers. The planned deployment method refers to officially supported ways to deploy Lodestone itself in containers.
+
+## Source Installation
+
+<Badge text="Available" variant="success" />
+
+This method runs Lodestone directly from its source code. It is currently intended for developers, contributors, and users who want to test the application.
+
+### Requirements
+
+Make sure you have the following installed:
+
+- [Moon](https://moonrepo.dev/docs/install) for workspace and task management.
+- [Rust](https://www.rust-lang.org/tools/install) and Cargo.
+- [Node.js](https://nodejs.org/) 20.9 or newer.
+- [pnpm](https://pnpm.io/) for frontend dependencies.
+- [Podman](https://podman.io/) or Docker for running containers.
+- `curl`, `openssl`, and Bash for the local setup scripts.
+- Git to clone the repository.
+
+The Rust and Node.js toolchains must already be available on your `PATH`. Moon does not automatically install them.
+
+### 1. Clone the Repository
+
+Clone the official Lodestone repository and navigate into its directory:
+
+```bash
+git clone https://github.com/LodestonePanel/lodestone.git
+cd lodestone
+```
+
+### 2. Install Dependencies
+
+The pnpm workspace is located in the `frontend/` directory. Install its dependencies from there:
+
+```bash
+cd frontend
+pnpm install
+cd ..
+```
+
+This also installs the workspace packages referenced by the frontend, including the editor package.
+
+Cargo resolves the Rust dependencies automatically when the backend is built or started.
+
+### 3. Start Lodestone
+
+Run the complete development environment using Moonrepo:
+
+```bash
+moon run root:all
+```
+
+This starts the required services:
+
+- **Garage:** Local S3-compatible storage for profile pictures.
+- **Lodestone API:** The Rust backend, running on port `3001`.
+- **Lodestone Web:** The Next.js frontend, running on port `3000`.
+
+On its first start, Lodestone automatically creates its SQLite database and applies the database migrations. The Garage setup script also generates local credentials and configuration.
+
+### 4. Open Lodestone
+
+Once all services have started, open the dashboard:
+
+- **Web application:** [http://localhost:3000](http://localhost:3000)
+- **API:** [http://localhost:3001](http://localhost:3001)
+- **Garage S3 API:** [http://localhost:3900](http://localhost:3900)
+
+Register an account and create your first Minecraft server through the dashboard.
+
+<Aside type="caution" title="Development environment">
+This setup uses development servers and local development configuration. Do not expose it directly to the public internet or treat it as a production-ready deployment.
+</Aside>
+
+### Container Runtime
+
+Lodestone uses Podman by default to manage service containers. Docker CLI is also supported.
+
+To use Docker instead, set the `CONTAINER_RUNTIME` environment variable:
+
+```bash
+CONTAINER_RUNTIME=docker moon run root:all
+```
+
+## Building Lodestone
+
+You can build the backend and frontend individually or run the workspace build tasks.
+
+Build the application projects:
+
+```bash
+moon run :build
+```
+
+Run the available checks, tests, and builds across the workspace:
+
+```bash
+moon run root:check
+```
+
+For additional development commands, see the repository's [README](https://github.com/LodestonePanel/lodestone).
+
+## Production Deployment
+
+<Badge text="Not yet available" variant="danger" />
+
+A dedicated production deployment workflow is not available yet.
+
+We intend to provide a production setup with properly built application artifacts, persistent storage, configurable networking, and production-oriented configuration.
+
+## Container Deployment
+
+<Badge text="Planned" variant="caution" />
+
+We plan to provide official Lodestone images for Docker and Podman.
+
+Container deployment should make it easier to install Lodestone on existing hosting infrastructure and integrate it with other services.
+
+Official images and deployment instructions are not available yet.
+
+## Hosting Provider Integrations
+
+### Dokploy
+
+<Badge text="Planned" variant="caution" />
+
+An official Dokploy template is not available yet. We may introduce one in the future.
+
+### Coolify
+
+<Badge text="Planned" variant="caution" />
+
+Coolify support is also planned but has not been implemented.
+
+## What's Next?
+
+Installation and deployment instructions will be updated as the project develops.
+
+In the meantime, you can follow development and contribute on [GitHub](https://github.com/LodestonePanel/lodestone).

@@ -1,0 +1,131 @@
+---
+title: System Requirements
+description: Learn about the supported operating systems and hardware requirements for running Lodestone.
+---
+
+import { Badge, Aside } from '@astrojs/starlight/components';
+
+Before installing Lodestone, make sure your system meets the software and hardware requirements outlined below.
+
+Lodestone is currently under active development. Requirements and supported configurations may change as development progresses.
+
+## Supported Environments
+
+<Badge text="Current development environment" variant="success" />
+
+Lodestone is currently developed on Linux, using Ubuntu 24.04 as its development environment. The project does not yet have a finalized production operating system support matrix.
+
+| Component | Requirement |
+| --- | --- |
+| Operating System | Linux (Ubuntu 24.04 development environment) |
+| Container Runtime | Podman (default) or Docker CLI |
+| Container Runtime Version | No minimum version officially specified |
+| Shell | Bash |
+| Network | Internet access for dependencies and container images |
+
+Podman is the default container runtime. Docker CLI is also supported through the `CONTAINER_RUNTIME` environment variable.
+
+## Development Requirements
+
+<Badge text="Required for source installation" variant="success" />
+
+If you intend to run Lodestone from source, the following tools are required:
+
+| Component | Requirement | Purpose |
+| --- | --- | --- |
+| Git | Latest stable version | Clone the repository |
+| Moon | Moon CLI | Workspace and task management |
+| Rust | Rust toolchain with Cargo | Build and run the backend |
+| Node.js | 20.9 or newer | Run the Next.js frontend |
+| pnpm | Version compatible with the workspace lockfile | Install frontend dependencies |
+| Podman or Docker | CLI available on `PATH` | Run service containers and Garage |
+| Bash | Available on `PATH` | Execute setup scripts |
+| curl | Available on `PATH` | Check Garage readiness |
+| OpenSSL | Available on `PATH` | Generate local credentials |
+
+Moon manages workspace tasks, but the Rust and JavaScript toolchains must already be installed and available on your `PATH`.
+
+## Hardware Requirements
+
+<Badge text="Recommended configuration" variant="success" />
+
+Lodestone is intended to run as an all-in-one server management panel and hosting environment. The host must provide resources for the operating system, Lodestone itself, the container runtime, and the services hosted through the panel.
+
+| Component | Minimum | Recommended |
+| --- | --- | --- |
+| RAM | Not established | 32 GB |
+| CPU | Not established | Depends on workload |
+| Storage | Depends on hosted workloads | SSD with sufficient capacity |
+| Network | Internet connection | Stable broadband connection |
+
+### CPU Recommendations
+
+CPU requirements depend on the type and number of services you intend to host.
+
+- **Gaming-focused hosting:** AMD Ryzen processors are a sensible choice, particularly where strong per-core performance matters.
+- **Larger hosting environments:** AMD Threadripper, AMD EPYC, and Intel Xeon or Intel Core processors may be appropriate depending on workload, concurrency, and budget.
+
+These are general hardware recommendations, not tested compatibility requirements.
+
+<Aside type="note" title="Why 32 GB RAM?">
+The recommended 32 GB is intended for the combined resource requirements of the Linux host, Lodestone web frontend, backend daemon, container runtime, and hosted services such as Minecraft servers and other containerized workloads.
+
+Actual memory consumption depends on the number and resource requirements of the services running simultaneously.
+</Aside>
+
+### Minecraft Server Memory
+
+Minecraft servers have their own memory allocation. Lodestone currently uses `2G` as the default Java heap allocation per Minecraft server, configurable through `MC_MEMORY`.
+
+This allocation is part of the overall host memory budget. It is not the total memory requirement for the machine.
+
+## Network Requirements
+
+The default development setup uses the following ports:
+
+| Port | Service | Purpose |
+| --- | --- | --- |
+| `3000` | Lodestone Web | Next.js frontend |
+| `3001` | Lodestone API | Rust backend |
+| `3900` | Garage | S3-compatible API |
+| `3903` | Garage | Administrative API |
+| `25565+` | Minecraft | Host ports allocated to Minecraft servers |
+
+The default Minecraft port allocation starts at `25565`, configurable through `MC_PORT_BASE`. Additional free ports are allocated for other servers.
+
+Make sure the required ports are available on the host and that your firewall allows the traffic required by your deployment.
+
+<Aside type="caution" title="Garage administrative API">
+Port `3903` exposes Garage's administrative API. Restrict access to this endpoint and do not expose it directly to the public internet.
+</Aside>
+
+The dashboard and API should also be configured appropriately before exposing them to external networks.
+
+## Before You Begin
+
+Before proceeding with the installation, make sure you have:
+
+- Access to the server's command-line interface.
+- Sufficient permissions to run the selected container runtime.
+- A working internet connection.
+- The required development tools installed if running from source.
+- Enough available CPU, memory, and storage for your intended workloads.
+- Available ports for Lodestone and the services you intend to host.
+
+## Production Requirements
+
+<Badge text="Production deployment not finalized" variant="caution" />
+
+The production deployment workflow and officially supported configurations have not yet been finalized.
+
+The 32 GB recommendation is intended as a host configuration guideline. It is not a verified minimum requirement or a performance guarantee.
+
+Production operating system support, minimum hardware specifications, and deployment-specific networking requirements will be refined as the production setup is implemented and tested.
+
+<Aside type="caution" title="Development status">
+The development configuration and hardware recommendations described here should not be interpreted as a guarantee of production compatibility or performance.
+</Aside>
+
+## Next Steps
+
+Once your environment meets the requirements, continue with the installation guide.
