@@ -1,49 +1,105 @@
-# Starlight Starter Kit: Basics
+# Lodestone Documentation
 
-[![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
+The official documentation for [Lodestone](https://github.com/LodestonePanel/lodestone), an open-source server management panel.
 
+This documentation is built with [Astro](https://astro.build/) and [Starlight](https://starlight.astro.build/).
+
+## Getting Started
+
+### Prerequisites
+
+Make sure you have the following installed:
+
+- [Node.js](https://nodejs.org/) (20.9 or newer)
+- [pnpm](https://pnpm.io/)
+
+### Installation
+
+Clone the repository and install its dependencies:
+
+```bash
+git clone https://github.com/LodestonePanel/docs.git
+cd docs
+pnpm install
 ```
-pnpm create astro@latest -- --template starlight
+
+### Development
+
+Start the local development server:
+
+```bash
+pnpm dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+The documentation site will be available at [http://localhost:4321](http://localhost:4321).
 
-## 🚀 Project Structure
+Changes to documentation files are reflected automatically while the development server is running.
 
-Inside of your Astro + Starlight project, you'll see the following folders and files:
+## Project Structure
 
-```
+```text
 .
-├── public/
+├── public/                 # Static assets
 ├── src/
-│   ├── assets/
+│   ├── assets/             # Images and other imported assets
 │   ├── content/
-│   │   └── docs/
-│   └── content.config.ts
-├── astro.config.mjs
+│   │   └── docs/           # Documentation pages
+│   └── content.config.ts   # Content collection configuration
+├── astro.config.mjs        # Astro and Starlight configuration
 ├── package.json
-└── tsconfig.json
+└── pnpm-lock.yaml
 ```
 
-Starlight looks for `.md` or `.mdx` files in the `src/content/docs/` directory. Each file is exposed as a route based on its file name.
+Documentation pages are written in Markdown (`.md`) or MDX (`.mdx`) and stored in `src/content/docs/`.
 
-Images can be added to `src/assets/` and embedded in Markdown with a relative link.
+Their URLs are determined by their paths relative to that directory. For example:
 
-Static assets, like favicons, can be placed in the `public/` directory.
+```text
+src/content/docs/guides/setup/installation.mdx
+```
 
-## 🧞 Commands
+becomes:
 
-All commands are run from the root of the project, from a terminal:
+```text
+/guides/setup/installation/
+```
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
+## Available Commands
 
-## 👀 Want to learn more?
+Run these commands from the repository root:
 
-Check out [Starlight’s docs](https://starlight.astro.build/), read [the Astro documentation](https://docs.astro.build), or jump into the [Astro Discord server](https://astro.build/chat).
+| Command | Description |
+| --- | --- |
+| `pnpm install` | Install project dependencies |
+| `pnpm dev` | Start the local development server |
+| `pnpm build` | Build the production documentation site |
+| `pnpm preview` | Preview the production build locally |
+| `pnpm astro ...` | Run Astro CLI commands |
+| `pnpm astro -- --help` | Display Astro CLI help |
+
+The production build is generated in `dist/`.
+
+## Contributing
+
+Contributions to the documentation are welcome.
+
+Before submitting changes:
+
+1. Make sure the documentation is accurate and up to date.
+2. Follow the existing Markdown and MDX conventions.
+3. Test your changes locally with `pnpm dev`.
+4. Verify that the production build succeeds with `pnpm build`.
+
+For changes to Lodestone itself, visit the [main repository](https://github.com/LodestonePanel/lodestone).
+
+## Useful Links
+
+- [Lodestone Repository](https://github.com/LodestonePanel/lodestone)
+- [Documentation Repository](https://github.com/LodestonePanel/docs)
+- [Astro Documentation](https://docs.astro.build/)
+- [Starlight Documentation](https://starlight.astro.build/)
+- [Astro Discord](https://astro.build/chat/)
+
+---
+
+Licensed under the [Apache License 2.0](LICENSE).
