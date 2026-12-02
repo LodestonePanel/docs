@@ -1,0 +1,56 @@
+---
+title: Application Hosting
+description: Learn how to deploy, configure, and manage your applications with Lodestone.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+import { Aside, Badge } from '@astrojs/starlight/components';
+
+Deploy and manage your applications with Lodestone. This section covers everything you need to host, configure, and maintain applications through the Lodestone panel.
+
+<Aside type="caution" title="Under development">
+Application hosting is currently under active development. Features, configuration options, and deployment workflows may change as the project progresses.
+</Aside>
+
+## Getting Started
+
+To host an application with Lodestone:
+
+1. Install Lodestone by following the [installation guide](/guides/setup/installation).
+2. Access the Lodestone dashboard at `http://localhost:3000` (default development port).
+3. Register an account and sign in.
+4. Create a new application from the dashboard.
+
+<CardGrid stagger>
+  <Card title="Create an Application" icon="plus">
+    Step-by-step instructions for creating your first application instance.
+  </Card>
+  <Card title="Application Configuration" icon="setting">
+    Configure environment variables, resource limits, and startup commands.
+  </Card>
+  <Card title="Manage Deployments" icon="git-compare">
+    Deploy, update, and roll back your application versions.
+  </Card>
+  <Card title="Monitoring & Logs" icon="activity">
+    View application logs, resource usage, and health status.
+  </Card>
+</CardGrid>
+
+## Application Configuration
+
+Each application in Lodestone can be configured through the dashboard or configuration files. Common settings include:
+
+- **Environment variables** — Inject runtime configuration into your application container.
+- **Resource limits** — Set CPU and memory limits for your application.
+- **Startup command** — Define the command used to start your application.
+- **Port mapping** — Expose application ports to the host or other services.
+
+## Next Steps
+
+Explore the following guides to go deeper:
+
+- [Minecraft Hosting](/guides/minecraft-hosting/)
+- [Configuration](/guides/configuration/)
+- [Troubleshooting](/guides/troubleshooting/)
+
+For questions and support, visit the [Lodestone repository](https://github.com/LodestonePanel/lodestone).

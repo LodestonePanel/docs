@@ -1,0 +1,64 @@
+---
+title: Minecraft Hosting
+description: Discover how to create and manage Minecraft servers, configure environments, and manage your instances.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+import { Aside, Badge } from '@astrojs/starlight/components';
+
+Create and manage Minecraft servers with Lodestone. This section covers server creation, configuration, environment management, and instance administration.
+
+<Aside type="caution" title="Under development">
+Minecraft hosting is currently under active development. Features, configuration options, and deployment workflows may change as the project progresses.
+</Aside>
+
+## Getting Started
+
+To host a Minecraft server with Lodestone:
+
+1. Install Lodestone by following the [installation guide](/guides/setup/installation).
+2. Access the Lodestone dashboard at `http://localhost:3000` (default development port).
+3. Register an account and sign in.
+4. Create a new Minecraft server from the dashboard.
+
+<CardGrid stagger>
+  <Card title="Create a Minecraft Server" icon="gamepad">
+    Step-by-step instructions for creating your first Minecraft server instance.
+  </Card>
+  <Card title="Server Configuration" icon="setting">
+    Configure server properties, version, and resource allocation.
+  </Card>
+  <Card title="Manage Instances" icon="server">
+    Start, stop, restart, and delete your Minecraft server instances.
+  </Card>
+  <Card title="Backups & Worlds" icon="save">
+    Manage server backups and world files.
+  </Card>
+</CardGrid>
+
+## Server Configuration
+
+Lodestone uses the following defaults for Minecraft servers:
+
+- **Default memory allocation:** `2G` Java heap per server (configurable through `MC_MEMORY`).
+- **Default port base:** `25565` (configurable through `MC_PORT_BASE`).
+- **Container runtime:** Podman (default) or Docker CLI.
+
+Memory allocated to each Minecraft server is part of your host's overall memory budget. See the [system requirements](/guides/setup/requirements/#hardware-requirements) for guidance.
+
+## Managing Instances
+
+From the Lodestone dashboard you can:
+
+- Start, stop, and restart server instances.
+- View real-time server logs and console output.
+- Monitor CPU, memory, and disk usage.
+- Configure automatic backups.
+
+## Next Steps
+
+- [Application Hosting](/guides/application-hosting/)
+- [Configuration](/guides/configuration/)
+- [Troubleshooting](/guides/troubleshooting/)
+
+For questions and support, visit the [Lodestone repository](https://github.com/LodestonePanel/lodestone).

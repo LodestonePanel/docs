@@ -1,0 +1,87 @@
+---
+title: Troubleshooting
+description: Find solutions to common issues and learn how to diagnose problems with Lodestone.
+---
+
+import { Aside, Badge } from '@astrojs/starlight/components';
+
+Find solutions to common issues and learn how to diagnose problems with your Lodestone installation.
+
+<Aside type="caution" title="Troubleshooting under development">
+Lodestone is currently under active development. Troubleshooting guidance will be expanded as the project progresses.
+</Aside>
+
+## Common Issues
+
+### Lodestone services fail to start
+
+**Symptoms:** `moon run root:all` exits with errors or services do not become reachable.
+
+**Possible causes and fixes:**
+
+- **Missing dependencies** — Make sure Moon, Rust, Node.js 20.9+, pnpm, and Podman/Docker are installed and on your `PATH`. See [system requirements](/guides/setup/requirements/).
+- **Port already in use** — Ports `3000`, `3001`, `3900`, or `3903` may be occupied by another process. Free the ports or change the service configuration.
+- **Container runtime not available** — Ensure Podman or Docker is running and accessible. Set `CONTAINER_RUNTIME=docker` if you prefer Docker.
+
+### Cannot access the dashboard
+
+**Symptoms:** `http://localhost:3000` does not load or returns a connection error.
+
+**Possible causes and fixes:**
+
+- **Lodestone Web is not running** — Confirm the frontend service started successfully. Check the terminal output from `moon run root:all`.
+- **Wrong port** — The development frontend runs on port `3000` by default. Verify you are accessing the correct URL.
+- **Firewall blocking** — Ensure localhost traffic is allowed on port `3000`.
+
+### Minecraft server will not start
+
+**Symptoms:** The Minecraft server instance fails to start or crashes immediately.
+
+**Possible causes and fixes:**
+
+- **Insufficient memory** — The default `2G` heap allocation may exceed available host memory. Lower `MC_MEMORY` or increase host RAM.
+- **Port conflict** — The default port base `25565` may be in use. Change `MC_PORT_BASE`.
+- **Container runtime issue** — Verify Podman or Docker can run containers successfully.
+
+## Diagnosing Problems
+
+### Check service status
+
+Verify that all Lodestone services are running:
+
+```bash
+# Check the API is responding
+curl http://localhost:3001
+
+# Check the dashboard is responding
+curl http://localhost:3000
+```
+
+### View logs
+
+Service logs are printed to the terminal where you run `moon run root:all`. For containerized services, inspect container logs with your container runtime:
+
+```bash
+podman logs <container-name>
+# or
+docker logs <container-name>
+```
+
+### Verify ports
+
+Check that Lodestone's required ports are available and not blocked by a firewall:
+
+| Port | Service |
+|---|---|
+| `3000` | Lodestone Web |
+| `3001` | Lodestone API |
+| `3900` | Garage S3 API |
+| `3903` | Garage Admin API |
+
+## Getting Help
+
+If you cannot resolve an issue:
+
+1. Search existing [issues](https://github.com/LodestonePanel/lodestone/issues) in the Lodestone repository.
+2. Open a new issue with details about your environment, steps to reproduce, and any error output.
+3. Visit the [discussions](https://github.com/LodestonePanel/lodestone/discussions) for community support.

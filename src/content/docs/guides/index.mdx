@@ -1,0 +1,26 @@
+---
+title: Guides
+description: Explore Lodestone's hosting guides for applications and Minecraft servers.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+Welcome to the Lodestone guides. Choose a topic to get started.
+
+<CardGrid stagger>
+  <Card title="Getting Started" icon="rocket" link="/guides/setup/requirements">
+    Set up Lodestone and run your first instance.
+  </Card>
+  <Card title="Application Hosting" icon="server" link="/guides/application-hosting/">
+    Deploy, configure, and manage your applications with Lodestone.
+  </Card>
+  <Card title="Minecraft Hosting" icon="gamepad" link="/guides/minecraft-hosting/">
+    Create and manage Minecraft servers with Lodestone.
+  </Card>
+  <Card title="Configuration" icon="setting" link="/guides/configuration/">
+    Explore Lodestone's configuration options.
+  </Card>
+  <Card title="Troubleshooting" icon="alert-circle" link="/guides/troubleshooting/">
+    Find solutions to common issues and diagnose problems.
+  </Card>
+</CardGrid>

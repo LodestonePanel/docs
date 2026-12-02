@@ -1,0 +1,56 @@
+---
+title: Configuration
+description: Explore Lodestone's configuration options and learn how to tailor the platform to your needs.
+---
+
+import { Aside, Badge } from '@astrojs/starlight/components';
+
+Configure Lodestone to suit your hosting environment. This section covers environment variables, runtime configuration, and deployment-specific settings.
+
+<Aside type="caution" title="Configuration under development">
+Lodestone is currently under active development. Configuration options, environment variables, and defaults may change as the project progresses.
+</Aside>
+
+## Environment Variables
+
+Lodestone is configured primarily through environment variables. The following variables are used in the default development setup:
+
+| Variable | Default | Description |
+|---|---|---|
+| `CONTAINER_RUNTIME` | `podman` | Container runtime to use (`podman` or `docker`). |
+| `MC_MEMORY` | `2G` | Default Java heap allocation per Minecraft server. |
+| `MC_PORT_BASE` | `25565` | Base port for Minecraft server allocation. |
+
+Set these variables before starting Lodestone:
+
+```bash
+CONTAINER_RUNTIME=docker moon run root:all
+```
+
+## Service Ports
+
+The default development setup exposes the following ports:
+
+| Port | Service | Purpose |
+|---|---|---|
+| `3000` | Lodestone Web | Next.js frontend dashboard |
+| `3001` | Lodestone API | Rust backend API |
+| `3900` | Garage | S3-compatible API |
+| `3903` | Garage | Administrative API |
+| `25565+` | Minecraft | Host ports allocated to Minecraft servers |
+
+<Aside type="caution" title="Garage administrative API">
+Port `3903` exposes Garage's administrative API. Restrict access to this endpoint and do not expose it directly to the public internet.
+</Aside>
+
+## Configuration Files
+
+Lodestone stores its runtime configuration in SQLite by default in the development environment. Production deployments will support additional configuration sources and persistence options as the production workflow is finalized.
+
+## Next Steps
+
+- [Application Hosting](/guides/application-hosting/)
+- [Minecraft Hosting](/guides/minecraft-hosting/)
+- [Troubleshooting](/guides/troubleshooting/)
+
+For questions and support, visit the [Lodestone repository](https://github.com/LodestonePanel/lodestone).
